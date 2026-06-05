@@ -31,3 +31,36 @@ Proiectul conține 8 clase de domeniu principale, modelate folosind principiile 
 
 ---
 *Notă tehnică:* Proiectul utilizează colecții variate (`Map`, `Set` sortat, `List`), Singleton pattern pentru servicii (`CarteService`, `UtilizatorService`) și excepții personalizate (`CarteNedisponibilaException`, `UtilizatorNegasitException`).
+
+## Etapa II — Persistență JDBC, Tranzacții și Audit
+
+### Tehnologii folosite
+- **SQLite** ca bază de date (fișier local `platform_bookster.db`)
+- **JDBC** direct, fără ORM
+- Driver: `sqlite-jdbc-3.45.3.0`
+
+### Structură adăugată
+- `util/DatabaseConnection` — Singleton, citește `db.properties`
+- `repository/Repository<T,ID>` — interfață generică CRUD
+- `repository/CarteRepository` — CRUD + 2 interogări JOIN
+- `repository/CompanieRepository` — CRUD complet
+- `repository/UtilizatorRepository` — CRUD + 1 interogare JOIN
+- `repository/ImprumutRepository` — CRUD + 2 tranzacții JDBC
+- `service/AuditService` — logging CSV thread-safe
+
+### Tranzacții JDBC
+- **Împrumutare**: inserează în `imprumuturi` + setează `disponibila=0` în `carti`
+- **Returnare**: setează `activ=0` + `disponibila=1`, ambele cu rollback la eroare
+
+### Interogări cu JOIN
+1. Cărți împrumutate activ cu numele utilizatorului
+2. Top cărți după numărul total de împrumuturi
+3. Utilizatori cu numărul de împrumuturi, cu numele companiei
+
+### Audit
+Fiecare dintre cele 10 acțiuni loghează în `audit.csv` (append, thread-safe cu `ReentrantLock`):
+```
+nume_actiune,timestamp
+adauga_companie,2026-06-05T03:00:00
+...
+```

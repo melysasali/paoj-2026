@@ -1,0 +1,11 @@
+nume_actiune,timestamp
+adauga_companie,2026-06-05T02:59:53.764179700
+inregistrare_utilizator,2026-06-05T02:59:53.808189600
+adauga_carte,2026-06-05T02:59:53.842198500
+cauta_carte_isbn,2026-06-05T02:59:53.845198600
+verifica_disponibilitate,2026-06-05T02:59:53.846199
+imprumuta_carte,2026-06-05T02:59:53.862203300
+returneaza_carte,2026-06-05T02:59:53.871204600
+afisare_istoric_utilizator,2026-06-05T02:59:53.874203200
+listeaza_carti_sortate,2026-06-05T02:59:53.877216300
+cauta_isbn_inexistent,2026-06-05T02:59:53.878216900
